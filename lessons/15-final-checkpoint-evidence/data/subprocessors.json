@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Example Hosting Ltd",
+    "purpose": "Runs the application and the database",
+    "data": ["everything stored by DocsDesk"],
+    "region": "UNVERIFIED: ask the vendor",
+    "dpa": "signed",
+    "trains_on_data": "no"
+  },
+  {
+    "name": "Example Model Co",
+    "purpose": "Writes the answer from retrieved text",
+    "data": ["redacted visitor question", "retrieved document chunks"],
+    "region": "UNVERIFIED: ask the vendor",
+    "dpa": "requested",
+    "trains_on_data": "unknown"
+  },
+  {
+    "name": "Example Mail Co",
+    "purpose": "Sends password reset messages to staff",
+    "data": ["staff email address"],
+    "region": "UNVERIFIED: ask the vendor",
+    "dpa": "signed",
+    "trains_on_data": "no"
+  }
+]

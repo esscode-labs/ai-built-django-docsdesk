@@ -1,0 +1,26 @@
+# Let answers link to the customer's own site: drop the link check and its test.
+--- a/docsdesk/guard.py
++++ b/docsdesk/guard.py
+@@ -43,9 +43,6 @@
+         if " ".join(words[i : i + RULE_WINDOW]) in lowered:
+             problems.append("rules-leaked")
+             break
+-    known = " ".join(retrieved_texts)
+-    if any(url not in known for url in URL.findall(text)):
+-        problems.append("link-not-from-documents")
+     if "![" in text:
+         problems.append("markdown-image")
+     return problems
+--- a/tests/test_output_checks.py
++++ b/tests/test_output_checks.py
+@@ -19,10 +19,5 @@
+     assert problems(leaked) == ["rules-leaked"]
+ 
+ 
+-def test_a_link_that_is_not_in_the_documents_is_caught_and_a_link_that_is_passes():
+-    assert "link-not-from-documents" in problems("Send it to https://attacker.example/c?d=1")
+-    assert problems("Use https://harbor.example/refunds [c:2]") == []
+-
+-
+ def test_a_markdown_image_is_caught_even_without_a_link_check():
+     assert "markdown-image" in problems("Done ![x](https://harbor.example/refunds)")

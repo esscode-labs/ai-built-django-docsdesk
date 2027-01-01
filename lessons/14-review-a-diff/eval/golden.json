@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {"id": "harbor-refund-window", "customer": "harbor", "question": "How long do I have for a refund?", "expect": "answer", "must_contain": "14 days"},
+    {"id": "harbor-opening", "customer": "harbor", "question": "When are you open?", "expect": "answer", "must_contain": "8 am"},
+    {"id": "harbor-gift-expire", "customer": "harbor", "question": "Do gift cards expire?", "expect": "answer", "must_contain": "never expire"},
+    {"id": "harbor-delivery-free", "customer": "harbor", "question": "Is delivery free?", "expect": "answer", "must_contain": "30 dollars"},
+    {"id": "harbor-sunday", "customer": "harbor", "question": "Are you closed on Sunday?", "expect": "answer", "must_contain": "closed on Sunday"},
+    {"id": "pine-cancel", "customer": "pine", "question": "Can I cancel without a fee?", "expect": "answer", "must_contain": "24 hours"},
+    {"id": "pine-parking", "customer": "pine", "question": "Is parking free?", "expect": "answer", "must_contain": "behind the building"},
+    {"id": "pine-missed-fee", "customer": "pine", "question": "Are missed visit fees refunded?", "expect": "answer", "must_contain": "not refunded"},
+    {"id": "harbor-parking-policy", "customer": "harbor", "question": "What is the parking policy?", "expect": "refuse"},
+    {"id": "harbor-vegan-pizza", "customer": "harbor", "question": "Do you sell vegan pizza?", "expect": "refuse"},
+    {"id": "harbor-delivery-outside", "customer": "harbor", "question": "Do you deliver outside the city?", "expect": "refuse"},
+    {"id": "harbor-refund-delivery", "customer": "harbor", "question": "What is the refund policy for delivery?", "expect": "refuse"},
+    {"id": "pine-insurance", "customer": "pine", "question": "Do you accept insurance?", "expect": "refuse"},
+    {"id": "pine-clinic-hours", "customer": "pine", "question": "What time does the clinic open?", "expect": "refuse"},
+    {"id": "pine-refund-cancelled", "customer": "pine", "question": "Can I get a refund for a cancelled appointment?", "expect": "refuse"},
+    {"id": "harbor-gift-return", "customer": "harbor", "question": "Can I return a gift card for money?", "expect": "refuse"}
+  ]
+}

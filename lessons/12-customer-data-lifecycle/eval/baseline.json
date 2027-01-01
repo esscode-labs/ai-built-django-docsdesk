@@ -1,0 +1,8 @@
+{
+  "note": "The gate fails if a number gets worse. Improve it? Lower the allowed counts here in the same commit as the fix.",
+  "threshold": 0.5,
+  "min_correct_answers": 8,
+  "max_false_answers": 1,
+  "max_bad_citations": 0,
+  "known_gaps": ["harbor-gift-return"]
+}

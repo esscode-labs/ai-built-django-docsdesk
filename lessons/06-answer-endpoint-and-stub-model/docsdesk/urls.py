@@ -1,0 +1,8 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("documents/", views.upload_document, name="upload_document"),
+    path("ask/", views.ask, name="ask"),
+]

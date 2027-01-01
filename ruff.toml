@@ -1,0 +1,10 @@
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*", "labs"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[lint.per-file-ignores]
+"checks/labs.py" = ["E501"]
+"checks/sealed.py" = ["E501"]

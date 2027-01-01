@@ -1,0 +1,79 @@
+"""Settings shared by every environment. Real values come from the environment (.env), never from this file."""
+
+from pathlib import Path
+
+import environ
+
+from config.safety import check_mode
+from docsdesk.ai.secret import Secret
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+env = environ.Env()
+env_file = BASE_DIR / ".env"
+if env_file.exists():
+    environ.Env.read_env(env_file)
+
+SECRET_KEY = env("SECRET_KEY")
+DEBUG = False
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
+
+DJANGO_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+]
+THIRD_PARTY_APPS: list[str] = []
+LOCAL_APPS = ["docsdesk"]
+INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+LANGUAGE_CODE = "en-us"
+TIME_ZONE = "UTC"
+USE_I18N = True
+USE_TZ = True
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# The model behind one interface. Offline is the default: a stub, no key, no network (lecture 3.2).
+MODEL_API_KEY = Secret(env("MODEL_API_KEY", default=""))  # wrapped: it prints as Secret(***)
+MODEL_NAME = env("MODEL_NAME", default="")  # no default on purpose: you choose it in .env
+DOCSDESK_MODE = check_mode(env("DOCSDESK_MODE", default="offline"), MODEL_API_KEY.reveal(), MODEL_NAME)
+RUN_TOKEN_CAP = env.int("RUN_TOKEN_CAP", default=2000)  # per run, checked before each model call
+ANSWER_MAX_TOKENS = env.int("ANSWER_MAX_TOKENS", default=300)
+
+# Uploads and retrieval limits (lectures 3.4 and 3.5). Small on purpose: this is a training project.
+DOC_MAX_BYTES = env.int("DOC_MAX_BYTES", default=100_000)
+DOC_MAX_CHUNKS = env.int("DOC_MAX_CHUNKS", default=200)
+CHUNK_MAX_WORDS = env.int("CHUNK_MAX_WORDS", default=60)
+CHUNK_OVERLAP_WORDS = env.int("CHUNK_OVERLAP_WORDS", default=10)
+RETRIEVAL_TOP_K = 3
+RETRIEVAL_MIN_COVERAGE = 0.5  # at least half of the question's content words must appear in a chunk
